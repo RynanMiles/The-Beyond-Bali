@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Book a Bali attraction with The Beyond Bali.">
+        <title>Attraction Booking | The Beyond Bali</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://kit.fontawesome.com/1ad0338645.js" crossorigin="anonymous"></script>
+        <script src="script.js"></script>
+    </head>
+    <body>
+        <nav><div id="navbar">
+            <a href="index.html"><img src="images/Logo.jpg" class="logo"></a>
+            <ul class="navlinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tours-and-services.html?category=services#catalog">Services</a></li>
+                <li><a href="tours-and-services.html?category=tours#catalog">Tours</a></li>
+                <li><a href="index.html">Contact</a></li>
+            </ul>
+        </div></nav>
+        <main class="booking-page">
+            <section class="booking-section" aria-labelledby="booking-title">
+                <h1 class="titletext white" id="booking-title">Book an attraction</h1>
+                <form class="booking-form">
+                    <label class="booking-label" for="booking-name">Full name (required)</label>
+                    <input class="input-box" id="booking-name" name="name" type="text" placeholder="Full name..." autocomplete="name" required>
+                    <label class="booking-label" for="booking-phone-num">Phone number (required)</label>
+                    <input class="input-box" id="booking-phone-num" name="phone-num" type="tel" placeholder="Valid phone number..." autocomplete="tel" required>
+                    <label class="booking-label" for="booking-date">Reservation date (required)</label>
+                    <input class="input-box" id="booking-date" name="reservation-date" type="date" required>
+                    <label class="booking-label" for="booking-time">Reservation time (required)</label>
+                    <input class="input-box" id="booking-time" name="reservation-time" type="time" required>
+                    <fieldset class="booking-fieldset">
+                        <legend>Choose one or more attractions (required)</legend>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="cooking-class"> Cooking Class</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="elephant-expedition"> Elephant Expedition at Bali Zoo</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="orangutan-breakfast"> Breakfast With Orangutans</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="watersports"> Watersports Experience at Tanjung Benoa</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="jewelry-class"> Jewelry Making Class</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="white-water-rafting"> White Water Rafting</label>
+                        <label class="booking-option"><input type="checkbox" name="attraction" value="atv-quad-bike"> ATV Quad Bike</label>
+                    </fieldset>
+                    <label class="booking-label" for="booking-pickup">Pickup location (required)</label>
+                    <input class="input-box" id="booking-pickup" name="pickup-location" type="text" placeholder="Hotel or pickup address..." autocomplete="street-address" required>
+                    <label class="booking-label" for="booking-passengers">Amount of participants (required)</label>
+                    <input class="input-box" id="booking-passengers" name="passengers" type="number" min="1" max="30" placeholder="Amount of participants..." required>
+                    <label class="booking-label" for="booking-message">Additional booking details</label>
+                    <textarea class="input-box message-box" id="booking-message" name="message" placeholder="Additional booking details..." required></textarea>
+                    <button class="contact-button" type="submit"><span>Send</span></button>
+                </form>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <div class="footer-main">
+                <section class="footer-brand" aria-label="The Beyond Bali">
+                    <a href="index.html" class="footer-logo">The Beyond Bali</a>
+                    <p>Your journey, your pace, your experience.</p>
+                </section>
+                <nav class="footer-nav" aria-label="Explore">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="index.html#profile">About us</a></li>
+                        <li><a href="tours-and-services.html?category=services#catalog">Services</a></li>
+                        <li><a href="tours-and-services.html?category=tours#catalog">Tours</a></li>
+                        <li><a href="tours-and-services.html?category=attractions#catalog">Attractions</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-nav" aria-label="Terms of Service">
+                    <h2>Information</h2>
+                    <ul>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="hiring-terms.html">Be a Team Member</a></li>
+                        <li><a href="mailto:thebeyondbali@gmail.com">Email us</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom"><p>&copy; The Beyond Bali. All rights reserved.</p></div>
+        </footer>
+    </body>
+</html>

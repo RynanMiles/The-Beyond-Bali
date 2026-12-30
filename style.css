@@ -1,0 +1,965 @@
+/*VARIABLES*/
+
+:root {
+    --orange: #ff7820;
+    --orange2: #ffc296;
+    --black: #000000;
+    --white: #eaeaea;
+    --white2: rgb(188, 188, 188);
+    --heading-font: 'Playfair Display', serif;
+    --body-font: Arial, Helvetica, sans-serif;
+    --transition: all 0.3s ease;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/*QUERIES*/
+
+@font-face {
+  font-family: OswaldRegular;
+  src: url(fonts/Oswald-Regular.ttf);
+}
+
+@font-face {
+  font-family: OswaldBold;
+  src: url(fonts/Oswald-Bold.ttf);
+}
+
+/*MOBILE SIZING*/
+
+@media (max-width: 600px) {
+    #navbar {
+        min-height: auto;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .logo {
+        width: clamp(100px, 30vw, 160px);
+    }
+
+    .navlinks {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+        padding: 0;
+        font-size: clamp(0.875rem, 5vw, 1rem);
+    }
+
+    #splash {
+        min-height: 24rem;
+    }
+
+    .splashimg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .splashcontainer {
+        padding: 1rem;
+    }
+
+    .splashbutton {
+        font-size: clamp(1.125rem, 4.5vw, 1.375rem);
+    }
+
+    .bodytext {
+        font-size: clamp(1rem, 4vw, 1.25rem);
+    }
+
+    .card {
+        flex-basis: 85%;
+    }
+
+    .cardcontainer > a {
+        flex-basis: 85%;
+    }
+
+    .form-container {
+        width: calc(100% - 2rem);
+        padding: 1.25rem 0.75rem 1.5rem;
+    }
+
+    .input-box {
+        width: 100%;
+        margin-top: 1.25rem;
+    }
+
+    .contact-button {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    footer {
+        padding: 1rem;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.15rem;
+        margin-top: 0.75rem;
+        padding-top: 0.5rem;
+    }
+
+    .catalog {
+        padding: 2rem 1rem;
+    }
+
+    .catalog-panel {
+        grid-auto-rows: 250px;
+    }
+
+    .catalog-card {
+        height: 250px;
+    }
+
+    .catalog-image {
+        flex-basis: 35%;
+        width: 35%;
+        min-height: 150px;
+    }
+
+    .catalog-content {
+        padding: 0.9rem;
+    }
+
+    .details-gallery {
+        padding: 2rem 0.75rem 3rem;
+    }
+
+    .details-carousel {
+        height: 50vh;
+        min-height: 260px;
+        max-height: 420px;
+        margin-top: 1.25rem;
+    }
+
+    #why-us .cardcolumn {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*UNIVERSAL*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+footer {
+    background-color: #101010;
+    padding: 1.25rem clamp(1rem, 4vw, 3rem);
+}
+
+/* TEXT STYLING */
+
+.titletext {
+    font-family: OswaldBold !important;
+    line-height: 1.1;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.titlesubtext {
+    font-family: OswaldRegular !important;
+    line-height: 1.3;
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
+}
+
+.cardtitletext {
+    font-family: OswaldRegular !important;
+    line-height: 1.3;
+    font-size: clamp(1.4rem, 1.6rem, 1.75rem);
+}
+
+.bodytext {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.shadow {text-shadow: 0.2rem 0.2rem #0000007a;}
+.orange {color: var(--orange);}
+.orange2 {color: var(--orange2);}
+.white {color: var(--white);}
+.black {color: var(--black);}
+
+/*-------------------*/
+
+#navbar {
+    background-color: var(--black);
+    padding: 5px 5px 5px 20px;
+    min-height: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navlinks {
+    font-family: OswaldRegular;
+    font-size: clamp(0.875rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+    padding: 0 20px;
+}
+
+.navlinks a {
+    color: var(--white);
+}
+
+.navlinks a:hover {
+    color: var(--orange);
+}
+
+.logo {
+    width: clamp(200px, 20vw, 360px);
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(120px, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.footer-brand {
+    color: var(--white);
+}
+
+.footer-logo {
+    color: var(--orange);
+    font-family: OswaldBold;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.2;
+}
+
+.footer-brand p {
+    margin-top: 0.35rem;
+    color: var(--white2);
+    font-size: 0.875rem;
+}
+
+.footer-social-links {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 0.65rem;
+}
+
+.footer-social-links a,
+.footer-nav a {
+    color: var(--white);
+}
+
+.footer-social-links a {
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #3a3a3a;
+    border-radius: 50%;
+    font-size: 0.85rem;
+}
+
+.footer-social-links a:hover,
+.footer-nav a:hover {
+    color: var(--orange);
+}
+
+.footer-nav h2 {
+    margin-bottom: 0.35rem;
+    color: var(--orange);
+    font-family: OswaldRegular;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.footer-nav ul {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.footer-nav a {
+    font-size: 0.875rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #333;
+    color: var(--white2);
+    font-size: 0.75rem;
+}
+
+#splash {
+    position: relative;
+}
+
+.splashimg {
+    width: 100%;
+    display: block;
+}
+
+.splashcontainer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.borderedbutton {
+    font-family: OswaldRegular;
+    color: var(--white);
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
+    padding: 0.35rem;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    border-style: solid;
+    border-radius: 1vw;
+    border-color: #ffffff;
+    margin-top: 0.75rem;
+    transition: var(--transition);
+}
+
+.borderedbutton:hover {
+    border-color: var(--orange);
+}
+
+#why-us {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: center;
+}
+
+#why-us .cardcolumn {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: 1.8vw;
+}
+
+#why-us .card {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+#why-us .cardcontent p {
+    font-size: clamp(1.125rem, 1.8vw, 1.3rem);
+}
+
+#profile {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+#services {
+    background-color: var(--black);
+    padding: 4vw;
+    text-align: center;
+}
+
+.cards {
+    margin-top: 1.8vw;
+}
+
+.cardcontainer {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.25rem 0 1rem;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange) transparent;
+}
+
+.cardcontainer > a {
+    display: flex;
+    flex: 0 0 clamp(280px, 30vw, 360px);
+}
+
+.cardcontainer > a > .card {
+    flex: 1;
+}
+
+.card {
+    display: flex;
+    flex: 0 0 clamp(280px, 30vw, 360px);
+    flex-direction: column;
+    overflow: hidden;
+    text-align: left;
+    scroll-snap-align: start;
+    border-radius: 1rem;
+    border-style: solid;
+    border-color: var(--white);
+    background: var(--black);
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: var(--orange);
+}
+
+.cardimage {
+    display: block;
+    width: 80%;
+    height: 200px;
+    margin: 1rem auto 0;
+    border-radius: 0.5rem;
+    object-fit: cover;
+}
+
+.card img {
+    filter: saturate(0.65);
+}
+
+.card:hover img {
+    filter: saturate(1);
+}
+
+.cardcontent {
+    padding: 1rem 1.25rem 1.25rem;
+    line-height: 1.5;
+}
+
+.input-box {
+    text-align: left;
+    width: 95%;
+    height: 80px;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    border-style: solid;
+    border-color: var(--white);
+    background: var(--black);
+    color: var(--white);
+    font-size: clamp(1rem, 1.9vw, 1.4rem);
+    margin-top: 2rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-box:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 120, 32, 0.18);
+}
+
+.message-box {
+    height: 200px;
+    min-height: 200px;
+    resize: vertical;
+    font-family: var(--body-font);
+}
+
+#tours {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: center;
+}
+
+.catalog {
+    min-height: 70vh;
+    padding: 4vw;
+    text-align: center;
+}
+
+.catalog-intro {
+    margin: 1rem auto 0;
+}
+
+.catalog-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 1.5rem;
+}
+
+.catalog-tab {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--white);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--white);
+    font: 1.1rem OswaldRegular, sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.catalog-tab:hover,
+.catalog-tab[aria-selected="true"] {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--black);
+}
+
+.catalog-tab:focus-visible {
+    outline: 3px solid var(--orange2);
+    outline-offset: 3px;
+}
+
+.catalog-panel {
+    display: grid;
+    grid-auto-rows: 220px;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.catalog-panel[hidden] {
+    display: none;
+}
+
+.catalog-card {
+    display: flex;
+    align-items: stretch;
+    height: 220px;
+    overflow: hidden;
+    border: 1px solid var(--white);
+    border-radius: 1rem;
+    background: var(--black);
+    color: var(--white);
+    text-align: left;
+    transition: var(--transition);
+}
+
+.catalog-card:hover {
+    border-color: var(--orange);
+}
+
+.catalog-image {
+    display: block;
+    flex: 0 0 clamp(140px, 28%, 250px);
+    width: clamp(140px, 28%, 250px);
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    filter: saturate(0.65);
+    transition: var(--transition);
+}
+
+.catalog-card:hover .catalog-image {
+    filter: saturate(1);
+}
+
+.catalog-content {
+    align-self: center;
+    padding: 1.25rem 1.5rem;
+    line-height: 1.5;
+}
+
+.catalog-content > * + * {
+    margin-top: 0.4rem;
+}
+
+.catalog-details-link {
+    display: inline-block;
+    margin-top: 0.65rem;
+    color: var(--orange2);
+    font-family: OswaldRegular, sans-serif;
+}
+
+.catalog-details-link:hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.details-gallery {
+    display: flex;
+    flex-direction: column;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem);
+    text-align: left;
+}
+
+.details-gallery > p {
+    margin-top: 0.75rem;
+}
+
+.details-carousel {
+    order: 1;
+    width: 100%;
+}
+
+.details-intro {
+    order: 2;
+    max-width: 1000px;
+    margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+}
+
+.details-message {
+    order: 3;
+}
+
+.details-category {
+    margin-bottom: 0.35rem;
+    font-family: OswaldRegular, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.details-price {
+    margin-top: 0.65rem;
+    font-weight: 700;
+}
+
+.details-description {
+    margin-top: 0.75rem;
+}
+
+.details-intro .details-inquiry {
+    margin-top: 0.75rem;
+}
+
+.details-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.details-carousel[hidden] {
+    display: none;
+}
+
+.details-message {
+    margin-top: 2rem;
+}
+
+.details-message a {
+    color: var(--orange2);
+    text-decoration: underline;
+}
+
+.details-message a:hover {
+    color: var(--orange);
+}
+
+.details-carousel {
+    position: relative;
+    height: clamp(360px, 54vh, 620px);
+    min-height: 360px;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    overflow: hidden;
+    border: 1px solid #444;
+    border-radius: 1rem;
+    background: #101010;
+    box-shadow: var(--shadow);
+}
+
+.details-slides,
+.details-slide {
+    width: 100%;
+    height: 100%;
+}
+
+.details-slide {
+    position: relative;
+    margin: 0;
+}
+
+.details-slide[hidden] {
+    display: none;
+}
+
+.details-slide::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    content: "";
+    pointer-events: none;
+}
+
+.details-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-carousel-control {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--white);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.details-carousel-control[hidden],
+.details-carousel-dots[hidden] {
+    display: none;
+}
+
+.details-carousel-control:hover,
+.details-carousel-control:focus-visible {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--black);
+}
+
+.details-carousel-control:focus-visible,
+.details-carousel-dots button:focus-visible {
+    outline: 3px solid var(--orange2);
+    outline-offset: 3px;
+}
+
+.details-carousel-previous {
+    left: 1.25rem;
+}
+
+.details-carousel-next {
+    right: 1.25rem;
+}
+
+.details-carousel-dots {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 1rem;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.details-carousel-dots button {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    border: 1px solid var(--white);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+}
+
+.details-carousel-dots button[aria-pressed="true"] {
+    border-color: var(--orange);
+    background: var(--orange);
+}
+
+.cardcolumn {
+    margin-top: 1.8vw;
+}
+
+#reviews {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: center;
+}
+
+#contact-form {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: center;
+}
+
+.booking-section {
+    padding: 4vw;
+    background: var(--black);
+    text-align: center;
+}
+
+.booking-form {
+    width: clamp(18rem, 55%, 760px);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.booking-label {
+    display: block;
+    margin-top: 2rem;
+    color: var(--white);
+    font-family: OswaldBold;
+    font-size: clamp(1rem, 1.9vw, 1.25rem);
+    text-align: left;
+}
+
+.booking-label + .input-box {
+    margin-top: 0.75rem;
+}
+
+.booking-fieldset {
+    margin-top: 2rem;
+    padding: 0 0 0 1.25rem;
+    border: 0;
+    color: var(--white);
+    text-align: left;
+}
+
+.booking-fieldset legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-family: OswaldBold;
+    font-size: clamp(1rem, 1.9vw, 1.4rem);
+}
+
+.booking-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    font-family: var(--body-font);
+    font-size: clamp(1rem, 1.9vw, 1.4rem);
+    line-height: 1.5;
+}
+
+.booking-option input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--orange);
+}
+
+.form-container {
+    padding: 2.5vw;
+    border-radius: 1rem;
+    border-style: solid;
+    border-color: var(--white);
+    background: var(--black);
+    color: var(--white);
+    margin-left: auto;
+    margin-right: auto;
+    width: clamp(18rem, 55%, 760px);
+    max-width: 760px;
+}
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: 180px;
+    margin-top: 2rem;
+    padding: 0.85rem 1.4rem;
+    border: 2px solid var(--orange);
+    border-radius: 1rem;
+    background: var(--orange);
+    color: var(--black);
+    font-family: OswaldBold;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.contact-button:hover {
+    background: transparent;
+    color: var(--orange);
+}
+
+.contact-button:active {
+    background-color: var(--white);
+    color: var(--orange);
+}
+
+.contact-button:focus-visible {
+    outline: 3px solid var(--orange2);
+    outline-offset: 4px;
+}
+
+.contact-button .fa-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.35em;
+    line-height: 1;
+}
+
+.form-status {
+    min-height: 1.5rem;
+    margin-top: 1rem;
+    color: var(--orange2);
+    font-size: 0.95rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.form-container h2 {
+    text-align: left;
+    line-height: normal;
+}
+
+#tos {
+    background-color: var(--black);
+    padding: 4vw 4vw 0 4vw;
+    text-align: left;
+}
